@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Admin - FamilyMart</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #00a651 0%, #0090d0 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .login-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        max-width: 440px;
+        width: 100%;
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo-section {
+        background: linear-gradient(to bottom, #00a651 0%, #00a651 60%, white 60%);
+        padding: 40px 20px 60px;
+        text-align: center;
+      }
+
+      .logo-box {
+        background: white;
+        padding: 25px 40px;
+        border-radius: 15px;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .logo {
+        max-width: 280px;
+        width: 100%;
+        height: auto;
+      }
+
+      .form-section {
+        padding: 20px 40px 40px;
+      }
+
+      h2 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 14px;
+      }
+
+      .error-message {
+        background: #fee;
+        color: #c33;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border-left: 4px solid #c33;
+        font-size: 14px;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      .input-group label {
+        display: block;
+        color: #555;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #0090d0;
+        font-size: 18px;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 14px 15px 14px 45px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: #fafafa;
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        outline: none;
+        border-color: #0090d0;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(0, 144, 208, 0.1);
+      }
+
+      .button-wrapper {
+        margin-top: 30px;
+      }
+
+      button[type="submit"] {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #0090d0 0%, #0070a8 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 15px rgba(0, 144, 208, 0.3);
+      }
+
+      button[type="submit"]:hover {
+        background: linear-gradient(135deg, #0070a8 0%, #005080 100%);
+        box-shadow: 0 6px 20px rgba(0, 144, 208, 0.4);
+        transform: translateY(-2px);
+      }
+
+      button[type="submit"]:active {
+        transform: translateY(0);
+      }
+
+      .footer-text {
+        text-align: center;
+        margin-top: 20px;
+        color: #999;
+        font-size: 12px;
+      }
+
+      @media (max-width: 480px) {
+        .form-section {
+          padding: 20px 25px 35px;
+        }
+
+        .logo-box {
+          padding: 20px 30px;
+        }
+
+        h2 {
+          font-size: 22px;
+        }
+      }
+
+      .back-button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0090d0;
+  border: 2px solid #0090d0;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #0090d0;
+  color: white;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="logo-section">
+        <div class="logo-box">
+  <img
+  src="{{ url_for('static', filename='img/familymart.png') }}"
+  alt="FamilyMart Logo"
+  style="width:150px"
+/>
+
+</div>
+
+
+      <div class="form-section">
+        <h2>Login Admin</h2>
+        <p class="subtitle">Masukkan kredensial Anda untuk melanjutkan</p>
+
+        {% if error %}
+        <div class="error-message">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post">
+          <div class="input-group">
+            <label for="username">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Masukkan username"
+                required
+                autocomplete="username"
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan password"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+
+          <div class="button-wrapper">
+  <button type="submit">Masuk</button>
+</div>
+
+<div class="button-wrapper" style="margin-top: 15px;">
+  <a href="{{ url_for('home') }}" class="back-button">
+    ← Kembali ke Home
+  </a>
+</div>
+
+        </form>
+
+        <div class="footer-text">
+          © 2024 FamilyMart. All rights reserved.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Load logo dari file yang diupload
+      // Ganti src image dengan path logo FamilyMart Anda
+      document.getElementById('logoImg').src = '/static/familymart.png';
+      
+      // Atau jika menggunakan Flask, bisa seperti ini:
+      // document.getElementById('logoImg').src = "{{ url_for('static', filename='familymart.png') }}";
+    </script>
+  </body>
+</html>

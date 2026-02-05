@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FamilyMart Indonesia | Company Profile</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        scroll-behavior: smooth;
+        color: #333;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(0, 114, 188, 0.95);
+        padding: 15px 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+      }
+
+      .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+      }
+
+      .navbar-logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+      }
+
+      .navbar-logo span {
+        color: #00a859;
+      }
+
+      .navbar-menu {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      .navbar-menu a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .navbar-menu a:hover {
+        color: #00a859;
+      }
+
+      /* HERO SECTION */
+      .hero {
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+    url("{{ url_for('static', filename='img/familymart.jpg') }}");
+  
+  background-size: cover; 
+  background-position: center;
+  background-attachment: fixed;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+      .hero-content {
+        max-width: 800px;
+        padding: 0 20px;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero h1 {
+        font-size: 56px;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .hero p {
+        font-size: 22px;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background-color: #00a859;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #008a4a;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 168, 89, 0.3);
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn-secondary:hover {
+        background-color: white;
+        color: #0072bc;
+        transform: translateY(-3px);
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 80px 20px;
+        scroll-margin-top: 90px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 42px;
+        color: #0072bc;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background-color: #00a859;
+        margin: 20px auto 0;
+        border-radius: 2px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* ABOUT SECTION */
+      #about {
+        background-color: #f8f9fa;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-image {
+        /* Kita hapus background gradient-nya supaya gambar asli kelihatan bersih */
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .about-img {
+        width: 100%;
+        max-width: 450px; /* Ukuran lebar maksimal biar gak kegedean */
+        height: 350px; /* Tinggi yang pas dan elegan */
+        object-fit: cover; /* Supaya gambar gak gepeng saat dipotong */
+        border-radius: 15px; /* Pojokan melengkung halus */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Efek bayangan biar 'pop-out' */
+        transition: transform 0.3s ease;
+      }
+
+      .about-img:hover {
+        transform: scale(1.02); /* Efek zoom dikit pas disentuh mouse */
+      }
+      .about-text h3 {
+        color: #0072bc;
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+
+      .about-text p {
+        line-height: 1.8;
+        margin-bottom: 15px;
+        text-align: justify;
+      }
+
+      /* VISI MISI SECTION */
+      .visi-misi-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .visi-box,
+      .misi-box {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .visi-box:hover,
+      .misi-box:hover {
+        transform: translateY(-10px);
+      }
+
+      .visi-box h3,
+      .misi-box h3 {
+        color: #0072bc;
+        font-size: 28px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .visi-box h3::before {
+        content: "";
+        font-size: 32px;
+      }
+
+      .misi-box h3::before {
+        content: "";
+        font-size: 32px;
+      }
+
+      .misi-box ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .misi-box ul li {
+        padding: 12px 0 12px 30px;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      .misi-box ul li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #00a859;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      /* PROFILE PERUSAHAAN */
+      #profile {
+        background: linear-gradient(135deg, #0072bc 0%, #00a859 100%);
+        color: white;
+      }
+
+      #profile .section-title {
+        color: white;
+      }
+
+      #profile .section-title::after {
+        background-color: white;
+      }
+
+      .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .stat-box {
+        text-align: center;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+      }
+
+      .stat-number {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 16px;
+        opacity: 0.9;
+      }
+
+      /* PRODUK SECTION */
+      #produk {
+        background-color: #f8f9fa;
+      }
+
+      .produk-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .produk-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .produk-card:hover {
+        transform: translateY(-10px);
+      }
+
+      /* Kotak Gambar */
+      .produk-image {
+        height: 200px;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        display: block; /* Pastikan tidak flex agar tidak menumpuk teks */
+      }
+
+      .produk-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Biar gambar rapi sesuai kotak */
+        display: block;
+      }
+
+      /* Kotak Teks (Bagian yang tadinya bermasalah) */
+      .produk-info {
+        padding: 20px;
+        background-color: white; /* Memberi latar putih agar teks terbaca jelas */
+        text-align: left;
+      }
+
+      .produk-info h4 {
+        color: #0072bc; /* Warna biru sesuai tema FamilyMart */
+        margin-bottom: 10px;
+        font-size: 20px;
+      }
+
+      .produk-info p {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      /* GALERI SECTION */
+      .galeri-grid {
+        display: grid;
+        /* Ini kunci supaya tetap 3 kolom ke samping */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px; /* Jarak antar kotak */
+        margin-top: 30px;
+      }
+
+      .galeri-item {
+        position: relative;
+        height: 200px; /* Sesuaikan tinggi kotak agar seragam */
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .galeri-item img {
+        width: 100%;
+        height: 100%;
+        /* Ini kunci supaya gambar tidak gepeng dan memenuhi kotak */
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+
+      .galeri-label {
+        position: relative;
+        z-index: 2; /* Supaya teks di atas gambar */
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.4); /* Overlay gelap agar teks terbaca */
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+      }
+
+      .galeri-label:hover {
+        background: rgba(0, 0, 0, 0.2); /* Efek saat mouse lewat */
+      }
+      /* PARTNERS SECTION */
+      #partners {
+        background-color: #f8f9fa;
+      }
+
+      .partners-grid {
+        display: grid;
+        /* Tetap kunci di susunan awal (grid) */
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+        justify-content: center;
+      }
+
+      .partner-item {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        height: 120px; /* Tinggi kotak tetap konsisten */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+        /* UPDATE: Hilangkan padding dan potong bagian gambar yang keluar */
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .partner-item:hover {
+        transform: translateY(-5px);
+      }
+
+      .partner-item img {
+        /* UPDATE: Paksa gambar memenuhi seluruh lebar dan tinggi kotak */
+        width: 100%;
+        height: 100%;
+        /* UPDATE: Menggunakan 'cover' agar kotak penuh tanpa merusak proporsi gambar */
+        object-fit: cover;
+
+        filter: grayscale(100%);
+        opacity: 0.7;
+        transition: 0.3s;
+      }
+
+      .partner-item:hover img {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+      /* ARTIKEL SECTION */
+      /* Layout Grid Artikel (3 Kolom) */
+      .artikel-grid {
+        display: grid;
+        grid-template-columns: repeat(
+          3,
+          1fr
+        ); /* Mengunci 3 kolom persis seperti gambar */
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .artikel-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .artikel-card:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Kotak Gambar Full */
+      .artikel-image {
+        height: 200px;
+        width: 100%;
+        overflow: hidden;
+        background: #f0f0f0;
+      }
+
+      .artikel-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Gambar memenuhi kotak tanpa gepeng */
+        display: block;
+      }
+
+      /* Konten Teks */
+      .artikel-content {
+        padding: 20px;
+      }
+
+      .artikel-date {
+        color: #4caf50; /* Warna hijau khas FamilyMart untuk tanggal */
+        font-size: 13px;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .artikel-content h4 {
+        color: #0072bc; /* Warna biru khas FamilyMart untuk judul */
+        margin-bottom: 15px;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+
+      .artikel-content p {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .read-more {
+        color: #0072bc;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .read-more:hover {
+        text-decoration: underline;
+      }
+
+      /* EVENT SECTION */
+      #event {
+        background-color: #f8f9fa;
+      }
+
+      .event-grid {
+        display: grid;
+        gap: 30px;
+      }
+
+      .event-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .event-date {
+        background: linear-gradient(135deg, #0072bc, #00a859);
+        color: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .event-day {
+        font-size: 48px;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      .event-month {
+        font-size: 18px;
+        margin-top: 5px;
+      }
+
+      .event-info h4 {
+        color: #0072bc;
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .event-info p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* KONTAK SECTION */
+      .kontak-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+
+      .kontak-info {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .kontak-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .kontak-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #0072bc, #00a859);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .kontak-details h4 {
+        color: #0072bc;
+        margin-bottom: 5px;
+      }
+
+      .kontak-details p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .kontak-form {
+        background: #f8f9fa;
+        padding: 40px;
+        border-radius: 15px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #0072bc;
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #0072bc;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: linear-gradient(135deg, #0072bc, #00a859);
+        color: white;
+        padding: 60px 20px 20px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+
+      .footer-section p,
+      .footer-section ul {
+        line-height: 1.8;
+        opacity: 0.9;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-section a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+
+      .footer-section a:hover {
+        opacity: 0.7;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .navbar-menu {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .hero p {
+          font-size: 18px;
+        }
+
+        .about-content,
+        .visi-misi-container,
+        .kontak-container {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .event-card {
+          grid-template-columns: 1fr;
+        }
+
+        .section-title {
+          font-size: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="#" class="navbar-logo">Family<span>Mart</span></a>
+        <ul class="navbar-menu">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#visi-misi">Visi & Misi</a></li>
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#partners">Partners</a></li>
+          <li><a href="#artikel">Artikel</a></li>
+          <li><a href="#event">Event</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+          <!-- LOGIN -->
+          <li>
+            <a href="{{ url_for('login') }}">Login</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1>FamilyMart Indonesia</h1>
+        <p>
+          Minimarket modern terpercaya yang menyediakan berbagai kebutuhan
+          sehari-hari dengan kualitas terbaik, pelayanan ramah, dan harga
+          terjangkau untuk keluarga Indonesia.
+        </p>
+        <div class="hero-buttons">
+          <a href="#about" class="btn btn-primary">Tentang Kami</a>
+          <a href="#kontak" class="btn btn-secondary">Hubungi Kami</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Tentang FamilyMart</h2>
+        <div class="about-content">
+          <div class="about-image">
+            <img
+              src="{{ url_for('static', filename='img/fm.jpeg') }}"
+              alt="Tentang Familymart"
+              class="about-img"
+            />
+          </div>
+
+          <div class="about-text">
+            <h3>Selamat Datang di FamilyMart Indonesia</h3>
+            <p>
+              FamilyMart adalah jaringan minimarket modern yang telah dipercaya
+              oleh jutaan keluarga Indonesia. Kami hadir untuk memenuhi
+              kebutuhan sehari-hari Anda dengan menyediakan berbagai produk
+              berkualitas, mulai dari makanan segar, minuman, snack, hingga
+              kebutuhan rumah tangga.
+            </p>
+            <p>
+              Dengan lebih dari 100 gerai yang tersebar di seluruh Indonesia,
+              FamilyMart berkomitmen untuk memberikan pengalaman berbelanja yang
+              nyaman, cepat, dan menyenangkan. Kami selalu mengutamakan kepuasan
+              pelanggan dengan pelayanan terbaik dan produk-produk pilihan.
+            </p>
+            <p>
+              Bersama FamilyMart, belanja menjadi lebih mudah, praktis, dan
+              terpercaya untuk seluruh keluarga Indonesia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISI MISI SECTION -->
+    <section id="visi-misi">
+      <div class="container">
+        <h2 class="section-title">Visi & Misi</h2>
+        <div class="visi-misi-container">
+          <div class="visi-box">
+            <h3>Visi</h3>
+            <p>
+              Menjadi jaringan minimarket pilihan utama keluarga Indonesia yang
+              memberikan nilai terbaik melalui produk berkualitas, pelayanan
+              unggul, dan inovasi berkelanjutan untuk kehidupan yang lebih baik.
+            </p>
+          </div>
+          <div class="misi-box">
+            <h3>Misi</h3>
+            <ul>
+              <li>
+                Menyediakan produk berkualitas tinggi dengan harga terjangkau
+              </li>
+              <li>
+                Memberikan pelayanan terbaik dan pengalaman berbelanja yang
+                menyenangkan
+              </li>
+              <li>
+                Mengembangkan jaringan toko yang mudah diakses di seluruh
+                Indonesia
+              </li>
+              <li>
+                Berinovasi dalam layanan dan teknologi untuk kemudahan pelanggan
+              </li>
+              <li>Berkontribusi positif terhadap masyarakat dan lingkungan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE PERUSAHAAN -->
+    <section id="profile">
+      <div class="container">
+        <h2 class="section-title">Profile Perusahaan</h2>
+        <p
+          style="
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 18px;
+          "
+        >
+          FamilyMart Indonesia terus berkembang dan berinovasi untuk memberikan
+          yang terbaik bagi pelanggan kami
+        </p>
+        <div class="profile-stats">
+          <div class="stat-box">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Gerai di Indonesia</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Karyawan Berdedikasi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">1000+</div>
+            <div class="stat-label">Produk Berkualitas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Pelanggan Setia</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUK SECTION -->
+<section id="produk" style="padding: 60px 20px; background-color: #f8f9fa">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <h2
+      style="
+        text-align: center;
+        color: #0078d4;
+        margin-bottom: 10px;
+        font-weight: 700;
+      "
+    >
+      Produk Kami
+    </h2>
+    <div style="width: 50px; height: 4px; background-color: #00a651; margin: 0 auto 40px auto; border-radius: 2px;"></div>
+
+    <div class="produk-grid">
+      {% for p in produk %}
+      <div class="produk-card">
+        <div class="produk-image-container">
+          <img
+            src="{{ url_for('static', filename='img/' ~ p.gambar) }}"
+            alt="{{ p.nama }}"
+          />
+        </div>
+        <div class="produk-info">
+          <h4>{{ p.nama }}</h4>
+          <p>{{ p.deskripsi }}</p>
+          <div class="produk-footer" style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="harga">
+                Rp {{ "{:,.0f}".format(p.harga).replace(',', '.') if p.harga is number else p.harga }}
+            </span>
+            <button onclick="bukaPembayaran('{{ p.nama }}', '{{ p.harga }}')" 
+                    style="background: #00a651; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">
+              Beli
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div id="paymentModal" style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; font-family: 'Poppins', sans-serif;">
+    <div style="background: white; padding: 25px; border-radius: 20px; max-width: 350px; width: 90%; text-align: center; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+        <span onclick="tutupModal()" style="position: absolute; right: 20px; top: 15px; cursor: pointer; font-size: 24px; color: #999;">&times;</span>
+        
+        <h3 id="pay-nama" style="color: #0078d4; margin-bottom: 5px;">Nama Produk</h3>
+        <p id="pay-harga" style="font-weight: 700; color: #00a651; font-size: 1.3rem; margin-top: 0;">Rp 0</p>
+        
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 15px; margin: 15px 0;">
+          <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Scan QRIS untuk Pembayaran</p>
+          <img src="{{ url_for('static', filename='img/qris-toko.jpeg') }}" alt="QRIS" style="width: 100%; border-radius: 10px; border: 2px solid #eee;">
+        </div>
+        
+        <button onclick="konfirmasiBayarWA()" style="background: #25d366; color: white; border: none; width: 100%; padding: 14px; border-radius: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+           Konfirmasi via WhatsApp
+        </button>
+    </div>
+</div>
+
+<style>
+  .produk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 350px));
+    gap: 30px;
+    justify-content: center;
+  }
+  .produk-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .produk-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12); }
+  .produk-image-container { width: 100%; height: 220px; background-color: #eee; overflow: hidden; }
+  .produk-image-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .produk-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+  .produk-info h4 { color: #0078d4; font-size: 1.2rem; margin-bottom: 12px; font-weight: 600; }
+  .produk-info p { color: #6c757d; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+  .produk-footer { border-top: 1px solid #f1f1f1; padding-top: 15px; }
+  .harga { font-weight: 700; color: #00a651; font-size: 1.1rem; }
+  @media (max-width: 600px) { .produk-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  let produkTerpilih = "";
+  let hargaTerpilih = "";
+
+  function bukaPembayaran(nama, harga) {
+    produkTerpilih = nama;
+    hargaTerpilih = harga;
+    document.getElementById('pay-nama').innerText = nama;
+    document.getElementById('pay-harga').innerText = "Rp " + harga;
+    document.getElementById('paymentModal').style.display = 'flex';
+  }
+
+  function tutupModal() {
+    document.getElementById('paymentModal').style.display = 'none';
+  }
+
+  function konfirmasiBayarWA() {
+    const noWA = "6287878943499";
+    const formatHarga = document.getElementById('pay-harga').innerText;
+    const pesan = `*KONFIRMASI PEMBAYARAN QRIS*%0A` +
+                  `------------------------------%0A` +
+                  `*Pesanan:* ${produkTerpilih}%0A` +
+                  `*Total:* ${formatHarga}%0A%0A` +
+                  `Saya sudah scan QRIS, mohon diproses ya min! %0A(Bukti bayar terlampir)`;
+    window.open(`https://wa.me/${noWA}?text=${pesan}`, '_blank');
+  }
+
+  window.onclick = function(event) {
+    let modal = document.getElementById('paymentModal');
+    if (event.target == modal) tutupModal();
+  }
+</script>
+
+    <!-- GALERI SECTION -->
+    <style>
+      /* Container Utama */
+      .container-galeri {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .title-galeri {
+        text-align: center;
+        color: #0078d4;
+        margin-bottom: 40px;
+        font-size: 2.5rem;
+        font-weight: bold;
+        position: relative;
+      }
+
+      /* Garis bawah judul hijau */
+      .title-galeri::after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 3px;
+        background: #00a651;
+        margin: 10px auto 0;
+      }
+
+      /* Grid System: Memaksa 3 kolom agar tersusun 6 kotak (3x2) */
+      .galeri-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      /* Kotak Galeri */
+      .galeri-item {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 250px; /* Tinggi kotak tetap */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Gambar: Mencegah gepeng dengan object-fit cover */
+      .galeri-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      /* Overlay Gelap di Atas Gambar */
+      .galeri-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45); /* Efek redup transparan */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: background 0.3s ease;
+      }
+
+      /* Tulisan di Tengah Gambar */
+      .galeri-text {
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-align: center;
+        padding: 0 15px;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Animasi saat Kursor diarahkan (Hover) */
+      .galeri-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .galeri-item:hover .galeri-overlay {
+        background: rgba(0, 0, 0, 0.25);
+      }
+
+      /* Responsif untuk layar HP */
+      @media (max-width: 768px) {
+        .galeri-grid {
+          grid-template-columns: 1fr; /* Jadi 1 kolom di HP */
+        }
+      }
+    </style>
+
+    <section id="galeri" style="padding: 60px 0; background-color: #ffffff">
+      <div class="container-galeri">
+        <h2 class="title-galeri">Galeri</h2>
+
+        <div class="galeri-grid">
+          {% for g in galeri %}
+          <div class="galeri-item">
+            <img
+              src="{{ url_for('static', filename='img/' ~ g.gambar) }}"
+              alt="{{ g.judul }}"
+            />
+
+            <div class="galeri-overlay">
+              <span class="galeri-text">{{ g.judul }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS SECTION -->
+    <style>
+      #partners {
+        padding: 80px 0;
+        background-color: #f9f9f9; /* Latar belakang abu-abu sangat muda */
+        text-align: center;
+      }
+
+      .container-partners {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .title-partners {
+        color: #0078d4;
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 40px;
+        position: relative;
+      }
+
+      /* Garis bawah dekoratif */
+      .title-partners::after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 3px;
+        background: #00a651;
+        margin: 10px auto 0;
+      }
+
+      /* Pembungkus Logo Flexbox */
+      .partner-flex {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap; /* Agar otomatis turun jika banyak logo */
+        gap: 40px;
+        margin-top: 20px;
+      }
+
+      /* Kotak Logo */
+      .partner-item {
+        width: 160px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.3s ease;
+      }
+
+      .partner-item img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        /* Efek Grayscale seperti gambar awal Anda */
+        filter: grayscale(100%);
+        opacity: 0.7;
+        transition: all 0.4s ease;
+      }
+
+      /* Hover Effect: Logo jadi berwarna dan membesar sedikit */
+      .partner-item:hover {
+        transform: scale(1.1);
+      }
+
+      .partner-item:hover img {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+
+      /* Responsif untuk HP */
+      @media (max-width: 768px) {
+        .partner-flex {
+          gap: 20px;
+        }
+        .partner-item {
+          width: 120px;
+        }
+        .title-partners {
+          font-size: 2rem;
+        }
+      }
+    </style>
+
+    <section id="partners">
+      <div class="container-partners">
+        <h2 class="title-partners">Partners Kami</h2>
+
+        <div class="partner-flex">
+          {% for pt in partners %}
+          <div class="partner-item" title="{{ pt.nama }}">
+            <img
+              src="{{ url_for('static', filename='img/' ~ pt.logo) }}"
+              alt="{{ pt.nama }}"
+            />
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTIKEL SECTION -->
+    <style>
+      .section-artikel {
+        padding: 80px 0;
+        background-color: #ffffff;
+      }
+
+      .container-artikel {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .title-artikel {
+        text-align: center;
+        color: #0078d4;
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      /* Garis dekorasi hijau di bawah judul */
+      .title-artikel::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: #00a651;
+        margin: 10px auto 0;
+      }
+
+      /* Grid System: Mengunci tampilan agar selalu 3 kotak per baris */
+      .artikel-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      /* Kartu Artikel */
+      .artikel-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .artikel-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Gambar Artikel: Memastikan ukuran seragam 200px */
+      .artikel-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .artikel-content {
+        padding: 25px;
+      }
+
+      .artikel-date {
+        color: #00a651;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .artikel-judul {
+        margin-bottom: 15px;
+        color: #0078d4;
+        font-size: 1.3rem;
+        line-height: 1.4;
+      }
+
+      .artikel-deskripsi {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .btn-baca {
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+      }
+
+      .btn-baca:hover {
+        color: #00a651;
+      }
+
+      /* Responsif untuk Tablet dan HP */
+      @media (max-width: 992px) {
+        .artikel-grid {
+          grid-template-columns: repeat(2, 1fr); /* 2 Kolom di Tablet */
+        }
+      }
+
+      @media (max-width: 600px) {
+        .artikel-grid {
+          grid-template-columns: 1fr; /* 1 Kolom di HP */
+        }
+      }
+    </style>
+
+    <section class="section-artikel" id="artikel">
+      <div class="container-artikel">
+        <h2 class="title-artikel">Artikel Terbaru</h2>
+
+        <div class="artikel-grid">
+          {% for a in artikel %}
+          <article class="artikel-card">
+            <img
+              src="{{ url_for('static', filename='img/' ~ a.gambar) }}"
+              alt="{{ a.judul }}"
+              class="artikel-img"
+            />
+
+            <div class="artikel-content">
+              <span class="artikel-date">{{ a.tanggal }}</span>
+
+              <h3 class="artikel-judul">{{ a.judul }}</h3>
+
+              <p class="artikel-deskripsi">
+                {{ a.isi[:100] }}{% if a.isi|length > 100 %}...{% endif %}
+              </p>
+
+              {% if a.link %}
+              <a href="{{ a.link }}" target="_blank" class="btn-baca"
+                >Baca Selengkapnya →</a
+              >
+              {% else %}
+              <a href="#" class="btn-baca">Baca Selengkapnya →</a>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT SECTION -->
+    <section id="event" style="padding: 60px 0; background: #f9f9f9">
+      <div class="container">
+        <h2
+          class="section-title"
+          style="text-align: center; margin-bottom: 40px; color: #007bff"
+        >
+          Event & Promo
+        </h2>
+
+        <div
+          class="event-list"
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+          "
+        >
+          {% for e in event %}
+          <div
+            class="event-card"
+            style="
+              background: #fff;
+              display: flex;
+              align-items: center;
+              padding: 20px;
+              border-radius: 15px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+              transition: 0.3s;
+            "
+          >
+            <div
+              class="event-date"
+              style="
+                background: linear-gradient(135deg, #0090d0, #00a651);
+                color: #fff;
+                min-width: 100px;
+                height: 100px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                border-radius: 12px;
+                margin-right: 25px;
+              "
+            >
+              <div
+                class="event-day"
+                style="font-size: 28px; font-weight: 700; line-height: 1"
+              >
+                {{ e.tanggal.split('-')[2] }}
+              </div>
+              <div
+                class="event-month"
+                style="
+                  font-size: 12px;
+                  font-weight: 600;
+                  margin-top: 5px;
+                  text-transform: uppercase;
+                "
+              >
+                {% set bulan_angka = e.tanggal.split('-')[1] %} {% if
+                bulan_angka == '01' %}JAN{% elif bulan_angka == '02' %}FEB{%
+                elif bulan_angka == '03' %}MAR {% elif bulan_angka == '04'
+                %}APR{% elif bulan_angka == '05' %}MEI{% elif bulan_angka ==
+                '06' %}JUN {% elif bulan_angka == '07' %}JUL{% elif bulan_angka
+                == '08' %}AGU{% elif bulan_angka == '09' %}SEP {% elif
+                bulan_angka == '10' %}OKT{% elif bulan_angka == '11' %}NOV{%
+                elif bulan_angka == '12' %}DES {% endif %} {{
+                e.tanggal.split('-')[0] }}
+              </div>
+            </div>
+
+            <div class="event-info">
+              <h4
+                style="
+                  margin: 0 0 10px 0;
+                  color: #007bff;
+                  font-size: 18px;
+                  font-weight: 700;
+                "
+              >
+                {{ e.nama }}
+              </h4>
+              <p
+                style="
+                  margin: 0;
+                  color: #666;
+                  font-size: 14px;
+                  line-height: 1.6;
+                "
+              >
+                {{ e.deskripsi }}
+              </p>
+            </div>
+          </div>
+          {% endfor %} {% if not event %}
+          <div style="text-align: center; color: #999; padding: 20px">
+            Belum ada event yang dipublikasikan.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK SECTION -->
+    <section id="kontak">
+      <div class="container">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="kontak-container">
+          <div class="kontak-info">
+            <div class="kontak-item">
+              <div class="kontak-icon">📍</div>
+              <div class="kontak-details">
+                <h4>Alamat</h4>
+                <p>
+                  Jl. Sudirman No. 123<br />
+                  Jakarta Pusat 10220<br />
+                  Indonesia
+                </p>
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon">📞</div>
+              <div class="kontak-details">
+                <h4>Telepon</h4>
+                <p>
+                  +62 21 1234 5678<br />
+                  +62 812 3456 7890
+                </p>
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon">✉️</div>
+              <div class="kontak-details">
+                <h4>Email</h4>
+                <p>
+                  info@familymart.co.id<br />
+                  customer.care@familymart.co.id
+                </p>
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon">🕒</div>
+              <div class="kontak-details">
+                <h4>Jam Operasional</h4>
+                <p>
+                  Senin - Minggu<br />
+                  24 Jam (Gerai tertentu)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="kontak-form">
+            <form id="waForm">
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="wa_nama"
+                  placeholder="Masukkan nama Anda"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  id="wa_email"
+                  placeholder="Masukkan email Anda"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Subjek</label>
+                <input
+                  type="text"
+                  id="wa_subjek"
+                  placeholder="Subjek pesan"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Pesan</label>
+                <textarea
+                  id="wa_pesan"
+                  placeholder="Tulis pesan Anda di sini..."
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary"
+                style="
+                  width: 100%;
+                  background-color: #25d366;
+                  border-color: #25d366;
+                "
+                onclick="kirimKeWA()"
+              >
+                Kirim ke WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function kirimKeWA() {
+        // 1. Nomor tujuan sudah benar (6287878943499)
+        const nomorTujuan = "6287878943499";
+
+        // 2. Ambil nilai dari input (Pastikan ID ini sama dengan yang ada di HTML)
+        const nama = document.getElementById("wa_nama").value;
+        const email = document.getElementById("wa_email").value;
+        const subjek = document.getElementById("wa_subjek").value;
+        const pesan = document.getElementById("wa_pesan").value;
+
+        // Validasi: Jangan biarkan kolom kosong
+        if (!nama || !email || !subjek || !pesan) {
+          alert("Waduh, isi semua kolomnya dulu ya!");
+          return;
+        }
+
+        // 3. Susun format pesan (Gue rapihin biar kelihatan profesional)
+        const pesanTeks =
+          "*Pesan Baru dari Website FamilyMart*\n" +
+          "----------------------------------\n" +
+          "*Nama:* " +
+          nama +
+          "\n" +
+          "*Email:* " +
+          email +
+          "\n" +
+          "*Subjek:* " +
+          subjek +
+          "\n" +
+          "*Pesan:* " +
+          pesan;
+
+        // 4. Encode pesan agar karakter khusus (spasi, enter, dll) terbaca link
+        const pesanFinal = encodeURIComponent(pesanTeks);
+
+        // 5. Link Final (Gue ganti ke format wa.me yang paling stabil)
+        const url = "https://wa.me/" + nomorTujuan + "?text=" + pesanFinal;
+
+        // 6. Eksekusi buka WhatsApp
+        window.open(url, "_blank");
+      }
+    </script>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>FamilyMart Indonesia</h3>
+          <p>
+            Minimarket modern terpercaya untuk kebutuhan sehari-hari keluarga
+            Indonesia. Kualitas terbaik, harga terjangkau, pelayanan ramah.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Link Cepat</h3>
+          <ul>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#artikel">Artikel</a></li>
+            <li><a href="#event">Event & Promo</a></li>
+            <li><a href="#kontak">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Layanan</h3>
+          <ul>
+            <li><a href="#">Member Program</a></li>
+            <li><a href="#">Delivery Service</a></li>
+            <li><a href="#">Franchise</a></li>
+            <li><a href="#">Karir</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Ikuti Kami</h3>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2026 FamilyMart Indonesia. All Rights Reserved. | Privacy Policy |
+          Terms of Service
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll(".navbar-menu a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+
+          // HANYA intercept link yang pakai #
+          if (href.startsWith("#")) {
+            e.preventDefault();
+
+            const target = document.querySelector(href);
+            if (target) {
+              window.scrollTo({
+                top: target.offsetTop - 80,
+                behavior: "smooth",
+              });
+            }
+          }
+          // kalau bukan # (contoh /login), BIARIN browser normal
+        });
+      });
+    </script>
+  </body>
+</html>

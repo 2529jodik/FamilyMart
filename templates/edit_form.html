@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Edit Data - FamilyMart Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #00a651;
+        --blue: #0090d0;
+        --light: #f4f6f8;
+        --white: #ffffff;
+        --dark: #1f2937;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--light);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .edit-card {
+        background: var(--white);
+        width: 100%;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      }
+
+      .edit-card h2 {
+        color: var(--dark);
+        margin-bottom: 5px;
+        font-weight: 700;
+        text-transform: capitalize;
+      }
+
+      .edit-card p {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 15px;
+        color: var(--dark);
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        border: 1.5px solid #eee;
+        border-radius: 10px;
+        font-family: inherit;
+        transition: border-color 0.3s;
+      }
+
+      input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--green);
+      }
+
+      .btn-save {
+        background: linear-gradient(135deg, var(--green), var(--blue));
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: transform 0.2s;
+      }
+
+      .btn-save:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #999;
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      .current-img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-top: 10px;
+        border: 2px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="edit-card">
+      <h2>Edit {{ type }}</h2>
+      <p>Perbarui informasi {{ type }} di bawah ini.</p>
+
+      <form method="POST" enctype="multipart/form-data">
+        
+        {% if type == 'produk' %}
+          <label>Nama Produk</label>
+          <input type="text" name="nama" value="{{ data.nama }}" required>
+          <label>Deskripsi</label>
+          <textarea name="deskripsi">{{ data.deskripsi }}</textarea>
+          <label>Harga</label>
+          <input type="number" name="harga" value="{{ data.harga }}" required>
+          <label>Ganti Gambar (Kosongkan jika tidak ingin diubah)</label>
+          <input type="file" name="gambar">
+
+        {% elif type == 'galeri' %}
+          <label>Judul Foto</label>
+          <input type="text" name="judul" value="{{ data.judul }}" required>
+          <label>Ganti Foto</label>
+          <input type="file" name="gambar">
+
+        {% elif type == 'partners' %}
+          <label>Nama Partner</label>
+          <input type="text" name="nama_partner" value="{{ data.nama }}" required>
+          <label>Ganti Logo Partner</label>
+          <input type="file" name="logo_partner">
+
+        {% elif type == 'artikel' %}
+          <label>Judul Artikel</label>
+          <input type="text" name="judul" value="{{ data.judul }}" required>
+          <label>Tanggal</label>
+          <input type="date" name="tanggal" value="{{ data.tanggal }}" required>
+          <label>Link Artikel</label>
+          <input type="url" name="link" value="{{ data.link }}">
+          <label>Isi Artikel</label>
+          <textarea name="isi">{{ data.isi }}</textarea>
+          <label>Ganti Gambar Artikel</label>
+          <input type="file" name="gambar_artikel">
+
+        {% elif type == 'event' %}
+          <label>Nama Event</label>
+          <input type="text" name="nama" value="{{ data.nama }}" required>
+          <label>Deskripsi</label>
+          <textarea name="deskripsi">{{ data.deskripsi }}</textarea>
+          <label>Tanggal</label>
+          <input type="date" name="tanggal" value="{{ data.tanggal }}" required>
+          <label>Ganti Gambar Event</label>
+          <input type="file" name="gambar_event">
+        {% endif %}
+
+        {% if data.gambar or data.logo %}
+          <label>Gambar Saat Ini:</label>
+          <img src="{{ url_for('static', filename='img/' ~ (data.gambar if data.gambar else data.logo)) }}" class="current-img">
+        {% endif %}
+
+        <button type="submit" class="btn-save">Simpan Perubahan</button>
+        <a href="/admin" class="btn-back">Batal & Kembali</a>
+      </form>
+    </div>
+  </body>
+</html>
